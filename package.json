@@ -1,5 +1,5 @@
 {
-  "name": "youtubetranscript-mcp",
+  "name": "@youtubetranscript/mcp",
   "version": "0.1.0",
   "description": "MCP server for YouTubeTranscript.net: get YouTube transcripts with timestamps, batches, and your library from any MCP client (stdio and Streamable HTTP).",
   "keywords": [
@@ -32,8 +32,7 @@
     "./package.json": "./package.json"
   },
   "bin": {
-    "youtubetranscript-mcp": "./dist/stdio.js",
-    "youtubetranscript-mcp-http": "./dist/http.js"
+    "youtubetranscript-mcp": "./dist/stdio.js"
   },
   "files": [
     "dist",

@@ -8,6 +8,9 @@ const HELP = `youtubetranscript-mcp ${VERSION}
 
 MCP server for YouTubeTranscript.net (stdio).
 
+Options:
+  --http         Serve Streamable HTTP on /mcp instead of stdio (PORT, HOST)
+
 Environment:
   YTT_API_KEY    API key (ytt_...). Create one at https://youtubetranscript.net/account/api-keys
   YTT_BASE_URL   API base URL. Default https://api.youtubetranscript.net
@@ -24,6 +27,11 @@ async function main(): Promise<void> {
   }
   if (args.includes("--help") || args.includes("-h")) {
     process.stdout.write(HELP);
+    return;
+  }
+  if (args.includes("--http")) {
+    // One bin, so `npx -y @youtubetranscript/mcp` resolves it; the HTTP entry starts on import.
+    await import("./http.js");
     return;
   }
 

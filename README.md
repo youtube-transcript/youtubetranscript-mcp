@@ -2,7 +2,7 @@
 
 MCP server for [YouTubeTranscript.net](https://youtubetranscript.net/mcp): let Claude, Cursor, VS Code, ChatGPT and any other MCP client get YouTube transcripts with timestamps, run batches, and read your transcript library.
 
-- Runs locally over **stdio** (`npx -y youtubetranscript-mcp`) or remotely over **Streamable HTTP** (`https://mcp.youtubetranscript.net/mcp`).
+- Runs locally over **stdio** (`npx -y @youtubetranscript/mcp`) or remotely over **Streamable HTTP** (`https://mcp.youtubetranscript.net/mcp`).
 - A thin wrapper over the public [REST API](https://youtubetranscript.net/api): every tool maps to one API endpoint. No AI features, no search, no scraping.
 - Your API key is yours: the remote server takes it from each request's headers, forwards it to the API, and stores nothing.
 - Node 18+. Two dependencies: `@modelcontextprotocol/sdk` and `zod`.
@@ -22,7 +22,7 @@ Add this to `claude_desktop_config.json` (Settings → Developer → Edit Config
   "mcpServers": {
     "youtubetranscript": {
       "command": "npx",
-      "args": ["-y", "youtubetranscript-mcp"],
+      "args": ["-y", "@youtubetranscript/mcp"],
       "env": { "YTT_API_KEY": "ytt_..." }
     }
   }
@@ -32,7 +32,7 @@ Add this to `claude_desktop_config.json` (Settings → Developer → Edit Config
 ### Claude Code
 
 ```sh
-claude mcp add youtubetranscript --env YTT_API_KEY=ytt_... -- npx -y youtubetranscript-mcp
+claude mcp add youtubetranscript --env YTT_API_KEY=ytt_... -- npx -y @youtubetranscript/mcp
 ```
 
 Or use the remote server:
@@ -51,7 +51,7 @@ Add this to `~/.cursor/mcp.json` (or `.cursor/mcp.json` in a project):
   "mcpServers": {
     "youtubetranscript": {
       "command": "npx",
-      "args": ["-y", "youtubetranscript-mcp"],
+      "args": ["-y", "@youtubetranscript/mcp"],
       "env": { "YTT_API_KEY": "ytt_..." }
     }
   }
@@ -84,7 +84,7 @@ Add this to `.vscode/mcp.json`. VS Code asks for the key once and keeps it out o
     "youtubetranscript": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "youtubetranscript-mcp"],
+      "args": ["-y", "@youtubetranscript/mcp"],
       "env": { "YTT_API_KEY": "${input:ytt-key}" }
     }
   }
@@ -103,7 +103,7 @@ The server authenticates with an API key, sent as `Authorization: Bearer ytt_...
 
 ### Any other MCP client
 
-Run `npx -y youtubetranscript-mcp` as a stdio server with `YTT_API_KEY` in its environment, or point the client at the remote URL with the `Authorization` header.
+Run `npx -y @youtubetranscript/mcp` as a stdio server with `YTT_API_KEY` in its environment, or point the client at the remote URL with the `Authorization` header.
 
 ## Tools
 
@@ -176,7 +176,7 @@ docker run --rm -p 8788:8788 youtubetranscript-mcp
 curl http://localhost:8788/healthz
 ```
 
-Without Docker: `npm install -g youtubetranscript-mcp && youtubetranscript-mcp-http`.
+Without Docker: `npx -y @youtubetranscript/mcp --http`.
 
 ## Development
 
