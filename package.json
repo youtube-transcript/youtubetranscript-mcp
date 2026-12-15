@@ -36,7 +36,7 @@
     "./package.json": "./package.json"
   },
   "bin": {
-    "youtubetranscript-mcp": "./dist/stdio.js"
+    "youtubetranscript-mcp": "dist/stdio.js"
   },
   "files": [
     "dist",
