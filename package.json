@@ -1,0 +1,68 @@
+{
+  "name": "youtubetranscript-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for YouTubeTranscript.net: get YouTube transcripts with timestamps, batches, and your library from any MCP client (stdio and Streamable HTTP).",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "youtube",
+    "transcript",
+    "captions",
+    "subtitles",
+    "srt",
+    "vtt"
+  ],
+  "license": "MIT",
+  "homepage": "https://youtubetranscript.net/mcp",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/youtube-transcript/youtubetranscript-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/youtube-transcript/youtubetranscript-mcp/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "youtubetranscript-mcp": "./dist/stdio.js",
+    "youtubetranscript-mcp-http": "./dist/http.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "smoke": "npm run build && node scripts/smoke-stdio.mjs",
+    "start": "node dist/stdio.js",
+    "start:http": "node dist/http.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.0",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsup": "^8.3.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}
