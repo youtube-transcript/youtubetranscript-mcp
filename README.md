@@ -1,4 +1,6 @@
-# youtubetranscript-mcp
+# @youtubetranscript/mcp
+
+[![npm](https://img.shields.io/npm/v/@youtubetranscript/mcp)](https://www.npmjs.com/package/@youtubetranscript/mcp) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 MCP server for [YouTubeTranscript.net](https://youtubetranscript.net/mcp): let Claude, Cursor, VS Code, ChatGPT and any other MCP client get YouTube transcripts with timestamps, run batches, and read your transcript library.
 
