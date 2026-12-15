@@ -193,7 +193,7 @@ npm run smoke       # builds, starts the stdio server, checks tools/list
 - MCP page: <https://youtubetranscript.net/mcp>
 - REST API: <https://youtubetranscript.net/api>
 - API keys: <https://youtubetranscript.net/account/api-keys>
-- TypeScript SDK: [`youtubetranscript-net`](https://www.npmjs.com/package/youtubetranscript-net)
+- TypeScript SDK: [`@youtubetranscript/node`](https://www.npmjs.com/package/@youtubetranscript/node)
 
 ## License
 
