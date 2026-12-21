@@ -1,0 +1,45 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "net.youtubetranscript/mcp",
+  "title": "YouTubeTranscript.net",
+  "description": "YouTube transcripts with timestamps, playlist and channel batches, and your transcript library.",
+  "websiteUrl": "https://youtubetranscript.net/mcp",
+  "repository": {
+    "url": "https://github.com/youtube-transcript/youtubetranscript-mcp",
+    "source": "github"
+  },
+  "version": "0.1.2",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@youtubetranscript/mcp",
+      "version": "0.1.2",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "YTT_API_KEY",
+          "description": "YouTubeTranscript.net API key (starts with ytt_), created at https://youtubetranscript.net/account/api-keys",
+          "isRequired": true,
+          "isSecret": true,
+          "format": "string"
+        }
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.youtubetranscript.net/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer followed by your YouTubeTranscript.net API key (ytt_...), created at https://youtubetranscript.net/account/api-keys",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

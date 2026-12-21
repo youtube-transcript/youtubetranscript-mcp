@@ -1,6 +1,7 @@
 {
   "name": "@youtubetranscript/mcp",
-  "version": "0.1.1",
+  "version": "0.1.2",
+  "mcpName": "net.youtubetranscript/mcp",
   "description": "MCP server for YouTubeTranscript.net: get YouTube transcripts with timestamps, batches, and your library from any MCP client (stdio and Streamable HTTP).",
   "keywords": [
     "mcp",
