@@ -289,11 +289,11 @@ export function registerTools(server: McpServer, deps: ToolDeps): void {
         "Each video costs credits when it finishes; failed videos are not charged. It runs in the background: " +
         "follow it with get_batch, then read it with export_batch. Each call starts a new batch.",
       inputSchema: {
-        items: z.array(z.string()).min(1).max(500).optional().describe("Video links or ids (up to 500, and no more than `batch.itemsPerJob` from get_usage)."),
+        items: z.array(z.string()).min(1).max(1000).optional().describe("Video links or ids (up to 1,000, and no more than `batch.itemsPerJob` from get_usage)."),
         playlist: z.string().optional().describe("A playlist link or id."),
         channel: z.string().optional().describe("A channel link, @handle or id."),
         language: z.string().optional().describe(languageDescription),
-        limit: z.number().int().min(1).max(500).optional().describe("Playlist or channel: transcribe at most this many videos."),
+        limit: z.number().int().min(1).max(1000).optional().describe("Playlist or channel: transcribe at most this many videos."),
         name: z.string().max(200).optional().describe("A name for the batch."),
       },
       annotations: { title: "Transcribe many videos", ...CREATES },
@@ -342,12 +342,12 @@ export function registerTools(server: McpServer, deps: ToolDeps): void {
     {
       title: "Export a batch's transcripts",
       description:
-        "Read a batch's transcripts as one text file: `csv` (one row per video), `txt`, `json`, `srt` or `vtt`. Free. " +
+        "Read a batch's transcripts as one text file: `csv` (one row per video), `md`, `txt`, `json`, `srt`, `vtt`, or `report` (a CSV of how each video went, without transcripts). Free. " +
         "Zip downloads are not offered here (they are binary). " +
         "Long files are returned in parts: follow `offset` until the result says Complete.",
       inputSchema: {
         batch_id: z.string().describe("The batch id from create_batch."),
-        format: z.enum(["csv", "txt", "json", "srt", "vtt"]).optional().describe("File format. Default `txt`."),
+        format: z.enum(["csv", "md", "txt", "json", "srt", "vtt", "report"]).optional().describe("File format. Default `txt`."),
         timestamps: z.boolean().optional().describe("Keep timestamps. Default true."),
         offset: offsetField,
         max_chars: maxCharsField,

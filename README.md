@@ -117,7 +117,7 @@ Run `npx -y @youtubetranscript/mcp` as a stdio server with `YTT_API_KEY` in its 
 | `download_transcript` | Read a saved transcript as `txt`, `srt`, `vtt`, `json` or `md` (the same files as the [YouTube Subtitle Downloader](https://youtubetranscript.net/youtube-subtitle-downloader)). | `GET /v1/library/transcripts/youtube/{id}/download` | No |
 | `create_batch` | Transcribe many videos, a playlist or a channel, like the [Bulk YouTube Transcript Extractor](https://youtubetranscript.net/bulk). Needs a bought credit pack. | `POST /v1/batch` | **Yes**, per video when it finishes. Failed videos are not charged. |
 | `get_batch` | Status of a batch and a page of its videos. | `GET /v1/batch/{id}` | No |
-| `export_batch` | A batch's transcripts as one `csv`, `txt`, `json`, `srt` or `vtt` file. | `GET /v1/batch/{id}/export` | No |
+| `export_batch` | A batch's transcripts as one `csv`, `md`, `txt`, `json`, `srt` or `vtt` file, or a `report` of how each video went. | `GET /v1/batch/{id}/export` | No |
 | `get_usage` | Credits, free credits left today, batch and concurrency limits. | `GET /v1/usage` | No |
 
 Read-only tools carry `readOnlyHint: true`. `get_transcript` is not read-only (it spends credits and saves to your library) but is idempotent: asking for the same video again is free. `create_batch` is not idempotent: every call starts a new batch.
