@@ -205,6 +205,31 @@ export function registerTools(server: McpServer, deps: ToolDeps): void {
   );
 
   server.registerTool(
+    "search_youtube",
+    {
+      title: "Search YouTube",
+      description:
+        "Search YouTube for videos, channels or playlists, or search inside one channel with `channel`. " +
+        "Returns ids, links, titles, channels, lengths, views and approximate publish dates; pass a video's link to " +
+        "get_transcript to read it. Costs no credits; free accounts have a daily limit. The filters (`sort`, `uploaded`, `duration`, `captions`) " +
+        "work for videos only, and not together with `channel`.",
+      inputSchema: {
+        query: z.string().min(1).max(200).describe("What to search for."),
+        type: z.enum(["video", "channel", "playlist"]).optional().describe("What to find. Default `video`."),
+        channel: z.string().optional().describe("Search only this channel's videos: a @handle, channel id or channel link."),
+        sort: z.enum(["relevance", "views"]).optional().describe("Order. Default `relevance`. YouTube has no newest-first order."),
+        uploaded: z.enum(["hour", "day", "week", "month", "year"]).optional().describe("Only videos uploaded within this period."),
+        duration: z.enum(["short", "medium", "long"]).optional().describe("Under 4 minutes, 4 to 20 minutes, or over 20 minutes."),
+        captions: z.boolean().optional().describe("Only videos with uploaded (not auto-generated) captions."),
+        page: z.number().int().min(1).max(10).optional().describe("Page number, 1 to 10. Default 1."),
+        limit: z.number().int().min(1).max(50).optional().describe("Results per page (1 to 50, default 20)."),
+      },
+      annotations: { title: "Search YouTube", ...READ_ONLY },
+    },
+    ({ query, ...filters }) => run(async () => jsonResult(await client.search({ q: query, ...filters }))),
+  );
+
+  server.registerTool(
     "get_video_info",
     {
       title: "Get YouTube video details",

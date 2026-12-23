@@ -4,7 +4,8 @@ import { registerTools, type ToolDeps } from "./tools.js";
 import { SERVER_NAME, VERSION } from "./version.js";
 
 const INSTRUCTIONS = [
-  "YouTubeTranscript.net: get YouTube transcripts with timestamps.",
+  "YouTubeTranscript.net: search YouTube and get transcripts with timestamps.",
+  "No link yet? search_youtube finds videos, channels and playlists for free.",
   "Start with get_video_info to see the caption languages, then get_transcript.",
   "get_transcript spends credits by video length (free if the video is already in the library) and asks for confirmation above 10 credits.",
   "Long transcripts come back in parts: keep calling with the reported `offset` until the result says Complete.",

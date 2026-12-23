@@ -43,6 +43,7 @@ describe("tools/list", () => {
         "get_usage",
         "get_video_info",
         "list_transcripts",
+        "search_youtube",
       ].sort(),
     );
     for (const tool of tools) {
@@ -50,7 +51,7 @@ describe("tools/list", () => {
       expect(tool.annotations).toBeDefined();
     }
     const byName = Object.fromEntries(tools.map((t) => [t.name, t.annotations]));
-    for (const name of ["get_video_info", "list_transcripts", "download_transcript", "get_batch", "export_batch", "get_usage"]) {
+    for (const name of ["search_youtube", "get_video_info", "list_transcripts", "download_transcript", "get_batch", "export_batch", "get_usage"]) {
       expect(byName[name]).toMatchObject({ readOnlyHint: true, destructiveHint: false });
     }
     expect(byName.get_transcript).toMatchObject({ readOnlyHint: false, destructiveHint: false, idempotentHint: true });
@@ -278,7 +279,7 @@ describe("error mapping", () => {
   it("a missing key answers API_KEY_REQUIRED without calling the API", async () => {
     const { client, calls, close } = await connect({ respond: () => json(200, {}), noKey: true });
     const { tools } = await client.listTools();
-    expect(tools.length).toBe(8);
+    expect(tools.length).toBe(9);
     const result = await client.callTool({ name: "get_usage", arguments: {} });
     expect(result.isError).toBe(true);
     expect(firstText(result)).toContain("API_KEY_REQUIRED");
@@ -430,6 +431,23 @@ describe("endpoint mapping", () => {
     expect(calls[0]!.method).toBe("GET");
     expect(calls[0]!.url.pathname).toBe("/v1/usage");
     expect(result.structuredContent).toEqual(usage);
+    await close();
+  });
+});
+
+describe("search_youtube", () => {
+  it("sends the filters it was given and returns the results", async () => {
+    const results = [{ type: "video", id: "jNQXAC9IVRw", title: "Me at the zoo" }];
+    const { client, calls, close } = await connect({
+      respond: () => json(200, { query: "zoo", type: "video", page: 1, hasMore: false, results }),
+    });
+    const result = await client.callTool({
+      name: "search_youtube",
+      arguments: { query: "zoo & co", uploaded: "week", captions: true, limit: 5 },
+    });
+    expect(calls[0]!.url.pathname).toBe("/v1/search");
+    expect(Object.fromEntries(calls[0]!.url.searchParams)).toEqual({ q: "zoo & co", uploaded: "week", captions: "true", limit: "5" });
+    expect(result.structuredContent).toMatchObject({ results });
     await close();
   });
 });

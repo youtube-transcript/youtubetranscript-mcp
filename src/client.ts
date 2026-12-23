@@ -154,6 +154,23 @@ export class ApiClient {
     return this.request({ method: "GET", path: "/v1/transcript/info", query: { url: video }, retry: true });
   }
 
+  // ---- Search ----
+
+  /** `GET /v1/search`. Free. */
+  search(query: {
+    q: string;
+    type?: string | undefined;
+    channel?: string | undefined;
+    sort?: string | undefined;
+    uploaded?: string | undefined;
+    duration?: string | undefined;
+    captions?: boolean | undefined;
+    page?: number | undefined;
+    limit?: number | undefined;
+  }): Promise<Record<string, unknown>> {
+    return this.request({ method: "GET", path: "/v1/search", query, retry: true });
+  }
+
   // ---- Library ----
 
   /** `GET /v1/library/transcripts`. */

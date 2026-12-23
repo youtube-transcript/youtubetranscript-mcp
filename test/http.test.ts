@@ -58,7 +58,7 @@ describe("remote HTTP server", () => {
 
     const list = await fetch(`${base}/mcp`, { method: "POST", headers, body: rpc("tools/list", {}, 2) });
     const body = await list.json();
-    expect(body.result.tools).toHaveLength(8);
+    expect(body.result.tools).toHaveLength(9);
   });
 
   it("forwards the caller's Bearer key to the REST API", async () => {

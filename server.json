@@ -2,18 +2,18 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "net.youtubetranscript/mcp",
   "title": "YouTubeTranscript.net",
-  "description": "YouTube transcripts with timestamps, playlist and channel batches, and your transcript library.",
+  "description": "Search YouTube, get transcripts with timestamps, run playlist batches, read your library.",
   "websiteUrl": "https://youtubetranscript.net/mcp",
   "repository": {
     "url": "https://github.com/youtube-transcript/youtubetranscript-mcp",
     "source": "github"
   },
-  "version": "0.1.3",
+  "version": "0.2.0",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "@youtubetranscript/mcp",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "transport": {
         "type": "stdio"
       },

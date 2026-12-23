@@ -2,10 +2,10 @@
 
 [![npm](https://img.shields.io/npm/v/@youtubetranscript/mcp)](https://www.npmjs.com/package/@youtubetranscript/mcp) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-MCP server for [YouTubeTranscript.net](https://youtubetranscript.net/): let Claude, Cursor, VS Code, ChatGPT and any other MCP client get [YouTube transcripts](https://youtubetranscript.net/) with timestamps, [transcribe videos that have no captions](https://youtubetranscript.net/youtube-video-transcription), run [playlist and channel batches](https://youtubetranscript.net/bulk), and read your transcript library. Setup guide: [YouTube MCP Server](https://youtubetranscript.net/mcp).
+MCP server for [YouTubeTranscript.net](https://youtubetranscript.net/): let Claude, Cursor, VS Code, ChatGPT and any other MCP client [search YouTube](https://youtubetranscript.net/youtube-video-search), get [YouTube transcripts](https://youtubetranscript.net/) with timestamps, [transcribe videos that have no captions](https://youtubetranscript.net/youtube-video-transcription), run [playlist and channel batches](https://youtubetranscript.net/bulk), and read your transcript library. Setup guide: [YouTube MCP Server](https://youtubetranscript.net/mcp).
 
 - Runs locally over **stdio** (`npx -y @youtubetranscript/mcp`) or remotely over **Streamable HTTP** (`https://mcp.youtubetranscript.net/mcp`).
-- A thin wrapper over the public [REST API](https://youtubetranscript.net/api): every tool maps to one API endpoint. No AI features, no search, no scraping.
+- A thin wrapper over the public [REST API](https://youtubetranscript.net/api): every tool maps to one API endpoint. No AI features.
 - Your API key is yours: the remote server takes it from each request's headers, forwards it to the API, and stores nothing.
 - Node 18+. Two dependencies: `@modelcontextprotocol/sdk` and `zod`.
 
@@ -112,6 +112,7 @@ Run `npx -y @youtubetranscript/mcp` as a stdio server with `YTT_API_KEY` in its 
 | Tool | What it does | API endpoint | Credits |
 |---|---|---|---|
 | `get_transcript` | Get a video's transcript and wait for it. Text with `[m:ss]` timestamps (default) or JSON segments. Resumable with `job_id`. | `POST /v1/transcript`, then `GET /v1/transcript/job/{id}` | **Yes**, by video length. Free if the video is already in your library. |
+| `search_youtube` | Find videos, channels or playlists by date, length, views or captions, or search inside one channel, like [YouTube Video Search](https://youtubetranscript.net/youtube-video-search). | `GET /v1/search` | No |
 | `get_video_info` | Title, channel, length, chapters and caption languages. | `GET /v1/transcript/info` | No |
 | `list_transcripts` | Search and page through your saved transcripts. | `GET /v1/library/transcripts` | No |
 | `download_transcript` | Read a saved transcript as `txt`, `srt`, `vtt`, `json` or `md` (the same files as the [YouTube Subtitle Downloader](https://youtubetranscript.net/youtube-subtitle-downloader)). | `GET /v1/library/transcripts/youtube/{id}/download` | No |
@@ -137,7 +138,7 @@ The API charges credits only in these places:
 - `get_transcript`: priced by video length, the same as on the website ([pricing](https://youtubetranscript.net/pricing)). A video that costs more than **10 credits** is refused with `CREDITS_CONFIRMATION_REQUIRED` until you agree; the tool tells the agent to ask you and then call again with `confirm_credits: true`. A video already in your library is free, and the transcript is saved to it.
 - `create_batch`: each video is charged when it finishes. Failed videos are not charged. Batches need a bought credit pack; `get_usage` shows `batch.itemsPerJob`, which is `0` until you buy one.
 
-Everything else (video info, library, downloads, batch status and export, usage) costs no credits. Waiting on a job (`get_transcript` with `job_id`) costs nothing either.
+Everything else (search, video info, library, downloads, batch status and export, usage) costs no credits. Waiting on a job (`get_transcript` with `job_id`) costs nothing either.
 
 Every account gets free credits each day; `get_usage` shows how many are left and when they reset. When credits run out, the API answers `INSUFFICIENT_CREDITS` and the tool says how many were needed and how many you have.
 
@@ -198,7 +199,7 @@ npm run smoke       # builds, starts the stdio server, checks tools/list
 - API keys: <https://youtubetranscript.net/account/api-keys>
 - Pricing: [free daily credits and credit packs](https://youtubetranscript.net/pricing)
 - Agent Skills: [YouTube Agent Skills](https://youtubetranscript.net/skills) ([GitHub](https://github.com/youtube-transcript/youtube-skills), [ClawHub](https://clawhub.ai/youtube-transcript/skills/youtube-transcript))
-- Tools on the website: [YouTube to Text](https://youtubetranscript.net/youtube-to-text), [YouTube Subtitle Downloader](https://youtubetranscript.net/youtube-subtitle-downloader), [YouTube Shorts Transcript](https://youtubetranscript.net/youtube-shorts-transcript), [YouTube Video Transcription](https://youtubetranscript.net/youtube-video-transcription), [Bulk YouTube Transcript Extractor](https://youtubetranscript.net/bulk), [YouTube Channel ID Finder](https://youtubetranscript.net/youtube-channel-id-finder)
+- Tools on the website: [YouTube to Text](https://youtubetranscript.net/youtube-to-text), [YouTube Subtitle Downloader](https://youtubetranscript.net/youtube-subtitle-downloader), [YouTube Shorts Transcript](https://youtubetranscript.net/youtube-shorts-transcript), [YouTube Video Transcription](https://youtubetranscript.net/youtube-video-transcription), [Bulk YouTube Transcript Extractor](https://youtubetranscript.net/bulk), [YouTube Video Search](https://youtubetranscript.net/youtube-video-search), [YouTube Channel ID Finder](https://youtubetranscript.net/youtube-channel-id-finder)
 - SDKs: [TypeScript](https://www.npmjs.com/package/@youtubetranscript/node) ([GitHub](https://github.com/youtube-transcript/youtubetranscript-js)), [Python](https://github.com/youtube-transcript/youtubetranscript-python), [Go](https://github.com/youtube-transcript/youtubetranscript-go), [Rust](https://github.com/youtube-transcript/youtubetranscript-rust), [Ruby](https://github.com/youtube-transcript/youtubetranscript-ruby), [PHP](https://github.com/youtube-transcript/youtubetranscript-php), [Java](https://github.com/youtube-transcript/youtubetranscript-java), [.NET](https://github.com/youtube-transcript/youtubetranscript-dotnet), [Elixir](https://github.com/youtube-transcript/youtubetranscript-elixir)
 - About: [YouTubeTranscript.net](https://youtubetranscript.net/about)
 
