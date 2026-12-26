@@ -310,7 +310,7 @@ export function registerTools(server: McpServer, deps: ToolDeps): void {
       title: "Transcribe many videos",
       description:
         "Start a batch that transcribes many videos, a playlist or a channel. Give exactly one of `items`, `playlist` " +
-        "or `channel`. Needs a bought credit pack (see get_usage: `batch.itemsPerJob` is 0 until then). " +
+        "or `channel`. Needs a subscription or a credit pack (see get_usage: `batch.itemsPerJob` is 0 until then). " +
         "Each video costs credits when it finishes; failed videos are not charged. It runs in the background: " +
         "follow it with get_batch, then read it with export_batch. Each call starts a new batch.",
       inputSchema: {

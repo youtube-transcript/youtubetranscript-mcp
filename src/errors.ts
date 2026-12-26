@@ -113,7 +113,7 @@ export function formatError(error: ApiError): string {
       break;
     default:
       if (error.status === 402) {
-        lines.push("Payment or credits are required for this request (batches need a bought credit pack).");
+        lines.push("Payment or credits are required for this request (batches need a subscription or a credit pack).");
       } else if (error.status === 422) {
         lines.push("This video can not be transcribed (private, age-restricted, live, ...).");
       } else if (error.status === 429 && error.retryAfter != null) {

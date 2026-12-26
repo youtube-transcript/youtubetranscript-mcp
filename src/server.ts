@@ -9,7 +9,7 @@ const INSTRUCTIONS = [
   "Start with get_video_info to see the caption languages, then get_transcript.",
   "get_transcript spends credits by video length (free if the video is already in the library) and asks for confirmation above 10 credits.",
   "Long transcripts come back in parts: keep calling with the reported `offset` until the result says Complete.",
-  "Batches (create_batch) need a bought credit pack; check get_usage first.",
+  "Batches (create_batch) need a subscription or a credit pack; check get_usage first.",
 ].join(" ");
 
 export interface CreateServerOptions extends ClientOptions {
