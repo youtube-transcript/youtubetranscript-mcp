@@ -11,7 +11,7 @@ MCP server for [YouTubeTranscript.net](https://youtubetranscript.net/): let Clau
 
 ## Get an API key
 
-Create a key at <https://youtubetranscript.net/account/api-keys> (it starts with `ytt_`). Tool calls spend the same credits as the website: every account gets free credits each day, and [subscriptions and one-time credit packs](https://youtubetranscript.net/pricing) add more. See [Credits](#credits).
+Create a key at <https://youtubetranscript.net/account/api-keys> (it starts with `ytt_`). Creating a key needs a [subscription or a credit pack](https://youtubetranscript.net/pricing). Tool calls spend the same credits as the website. See [Credits](#credits).
 
 ## Install
 
@@ -140,7 +140,7 @@ The API charges credits only in these places:
 
 Everything else (search, video info, library, downloads, batch status and export, usage) costs no credits. Waiting on a job (`get_transcript` with `job_id`) costs nothing either.
 
-Every account gets free credits each day; `get_usage` shows how many are left and when they reset. When credits run out, the API answers `INSUFFICIENT_CREDITS` and the tool says how many were needed and how many you have.
+API keys need a subscription or a credit pack; without one a key is paused and the API answers 402 `UPGRADE_REQUIRED`. Each day's free credits are spent first; `get_usage` shows how many are left and when they reset. When credits run out, the API answers `INSUFFICIENT_CREDITS` and the tool says how many were needed and how many you have.
 
 ## Errors
 
